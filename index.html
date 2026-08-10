@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GoTracka — Track every delivery, live</title>
+  <meta name="description" content="GoTracka gives you live GPS tracking for every local delivery. Know exactly where your package is, from pickup to your door."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ── Onboarding page-specific overrides ── */
+    body { overflow: hidden; }
+
+    /* ── SVG Illustrations ── */
+    .illu-pin { animation: float 3s ease-in-out infinite; }
+    .illu-pin-ring {
+      animation: pulse-ring 2s ease-out infinite;
+      transform-origin: center;
+    }
+    .illu-courier { animation: float 2.5s 0.3s ease-in-out infinite; }
+    .illu-dot-1 { animation: blink 1.6s 0s infinite; }
+    .illu-dot-2 { animation: blink 1.6s 0.4s infinite; }
+    .illu-dot-3 { animation: blink 1.6s 0.8s infinite; }
+    @keyframes blink { 0%,100%{opacity:0.25}50%{opacity:1} }
+
+    /* Screen 4 CTA pulse */
+    #btn-get-started { animation: glow-lime 2.5s ease-in-out infinite; }
+    @keyframes glow-lime {
+      0%,100%{box-shadow:0 4px 20px rgba(163,255,87,0.25)}
+      50%{box-shadow:0 8px 40px rgba(163,255,87,0.55)}
+    }
+  </style>
+</head>
+<body>
+
+<div class="onboard-wrap">
+  <!-- Background glows -->
+  <div class="onboard-glow onboard-glow-1"></div>
+  <div class="onboard-glow onboard-glow-2"></div>
+
+  <div class="onboard-card glass" id="onboardCard">
+
+    <!-- ── Screen 1 ── -->
+    <div class="onboard-screen active" id="ob-1">
+      <div class="onboard-illustration">
+        <svg viewBox="0 0 200 180" width="200" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Animated pin -->
+          <g class="illu-pin">
+            <ellipse cx="100" cy="160" rx="18" ry="6" fill="rgba(59,130,246,0.2)"/>
+            <path d="M100 155 C100 155 68 128 68 105 C68 87 82 73 100 73 C118 73 132 87 132 105 C132 128 100 155 100 155Z" fill="#3B82F6" opacity="0.9"/>
+            <circle cx="100" cy="104" r="14" fill="white" opacity="0.95"/>
+            <!-- Package inside pin -->
+            <rect x="93" y="97" width="14" height="11" rx="2" fill="#3B82F6"/>
+            <line x1="93" y1="102" x2="107" y2="102" stroke="white" stroke-width="1.5"/>
+            <line x1="100" y1="97" x2="100" y2="108" stroke="white" stroke-width="1.5"/>
+          </g>
+          <!-- Pulse ring -->
+          <circle class="illu-pin-ring" cx="100" cy="105" r="38" stroke="#3B82F6" stroke-width="2" opacity="0.3"/>
+          <!-- Road -->
+          <path d="M20 148 Q60 140 100 145 Q140 150 180 142" stroke="rgba(255,255,255,0.1)" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="eyebrow">Real-time delivery</p>
+      <h2 class="onboard-headline">Know exactly where your delivery is.</h2>
+      <p class="onboard-desc">Track every delivery in real time with accurate GPS updates and live status.</p>
+    </div>
+
+    <!-- ── Screen 2 ── -->
+    <div class="onboard-screen" id="ob-2">
+      <div class="onboard-illustration">
+        <svg viewBox="0 0 200 180" width="200" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Timeline -->
+          <line x1="84" y1="30" x2="84" y2="155" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+          <!-- Done items -->
+          <circle cx="84" cy="40" r="10" fill="#22C55E" opacity="0.9"/>
+          <text x="84" y="44" text-anchor="middle" font-size="10" fill="white">✓</text>
+          <line x1="84" y1="50" x2="84" y2="72" stroke="rgba(34,197,94,0.4)" stroke-width="2"/>
+          <circle cx="84" cy="82" r="10" fill="#22C55E" opacity="0.9"/>
+          <text x="84" y="86" text-anchor="middle" font-size="10" fill="white">✓</text>
+          <line x1="84" y1="92" x2="84" y2="114" stroke="rgba(34,197,94,0.4)" stroke-width="2"/>
+          <!-- Active item -->
+          <circle cx="84" cy="124" r="12" fill="none" stroke="#3B82F6" stroke-width="2"/>
+          <circle cx="84" cy="124" r="6" fill="#3B82F6" class="illu-dot-2"/>
+          <line x1="84" y1="136" x2="84" y2="155" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+          <circle cx="84" cy="158" r="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+          <!-- Labels -->
+          <rect x="104" y="33" width="64" height="14" rx="4" fill="rgba(34,197,94,0.15)"/>
+          <rect x="104" y="75" width="52" height="14" rx="4" fill="rgba(34,197,94,0.15)"/>
+          <rect x="104" y="117" width="70" height="14" rx="4" fill="rgba(59,130,246,0.2)"/>
+          <rect x="104" y="152" width="44" height="14" rx="4" fill="rgba(255,255,255,0.06)"/>
+        </svg>
+      </div>
+      <p class="eyebrow">No uncertainty</p>
+      <h2 class="onboard-headline">No guessing.</h2>
+      <p class="onboard-desc">Receive live status updates from the moment your courier picks up to delivery at your door.</p>
+    </div>
+
+    <!-- ── Screen 3 ── -->
+    <div class="onboard-screen" id="ob-3">
+      <div class="onboard-illustration">
+        <svg viewBox="0 0 200 180" width="200" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Road -->
+          <path d="M10 130 Q50 110 100 120 Q150 130 190 110" stroke="rgba(255,255,255,0.08)" stroke-width="18" stroke-linecap="round"/>
+          <!-- Traffic dots -->
+          <circle cx="48" cy="118" r="10" fill="rgba(245,158,11,0.3)" class="illu-dot-1"/>
+          <circle cx="78" cy="122" r="10" fill="rgba(245,158,11,0.3)" class="illu-dot-2"/>
+          <!-- Courier going around -->
+          <g class="illu-courier">
+            <circle cx="148" cy="104" r="12" fill="#3B82F6" opacity="0.9"/>
+            <path d="M143 104 L148 100 L153 104" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <!-- AI badge -->
+          <rect x="56" y="42" width="88" height="36" rx="10" fill="rgba(163,255,87,0.1)" stroke="rgba(163,255,87,0.3)" stroke-width="1"/>
+          <text x="100" y="56" text-anchor="middle" font-size="9" fill="#A3FF57" font-weight="600">AI PREDICTION</text>
+          <text x="100" y="70" text-anchor="middle" font-size="8" fill="rgba(238,244,255,0.6)">~4 min delay ahead</text>
+        </svg>
+      </div>
+      <p class="eyebrow">Intelligent routing</p>
+      <h2 class="onboard-headline">Know when delays happen.</h2>
+      <p class="onboard-desc">AI predicts traffic delays before they become frustrating and explains exactly why.</p>
+    </div>
+
+    <!-- ── Screen 4 ── -->
+    <div class="onboard-screen" id="ob-4">
+      <div class="onboard-illustration">
+        <svg viewBox="0 0 200 180" width="200" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- GoTracka G logo large -->
+          <circle cx="100" cy="90" r="55" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.2)" stroke-width="1.5"/>
+          <!-- Pin shape -->
+          <path d="M100 130 C100 130 74 110 74 92 C74 78 85 67 100 67 C115 67 126 78 126 92 C126 110 100 130 100 130Z" fill="#3B82F6"/>
+          <circle cx="100" cy="91" r="11" fill="white"/>
+          <!-- forward arrow -->
+          <path d="M95 91 L100 86 L105 91 M100 86 L100 96" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- lime spark -->
+          <circle cx="126" cy="67" r="8" fill="rgba(163,255,87,0.9)"/>
+          <text x="126" y="71" text-anchor="middle" font-size="9" fill="#060D1A" font-weight="800">Go</text>
+        </svg>
+      </div>
+      <p class="eyebrow">GoTracka v2.0</p>
+      <h2 class="onboard-headline" style="font-size:2.2rem">Track smarter.<br><span style="color:var(--lime)">Not harder.</span></h2>
+      <p class="onboard-desc">Premium live tracking for every local delivery across Nigeria.</p>
+      <div style="margin-top:32px;width:100%">
+        <button id="btn-get-started" class="btn btn-lime btn-block btn-lg" onclick="completeOnboarding()">
+          Get Started →
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Dot indicators ── -->
+    <div class="onboard-dots" id="obDots">
+      <div class="onboard-dot active"></div>
+      <div class="onboard-dot"></div>
+      <div class="onboard-dot"></div>
+      <div class="onboard-dot"></div>
+    </div>
+
+    <!-- ── Navigation ── -->
+    <div class="onboard-nav" id="obNav">
+      <button class="btn btn-glass btn-sm" id="obSkip" onclick="completeOnboarding()">Skip</button>
+      <button class="btn btn-primary" id="obNext" onclick="nextScreen()" style="flex:1">Next →</button>
+    </div>
+
+  </div><!-- /onboard-card -->
+</div><!-- /onboard-wrap -->
+
+<script>
+  // Skip onboarding if already seen
+  if (localStorage.getItem('gotracka.onboarded') === '1') {
+    window.location.replace('home.html');
+  }
+
+  let currentScreen = 1;
+  const totalScreens = 4;
+
+  function nextScreen() {
+    if (currentScreen >= totalScreens) { completeOnboarding(); return; }
+    goToScreen(currentScreen + 1);
+  }
+
+  function goToScreen(n) {
+    document.getElementById(`ob-${currentScreen}`).classList.remove('active');
+    currentScreen = n;
+    document.getElementById(`ob-${currentScreen}`).classList.add('active');
+    updateDots();
+    // Hide skip + change next label on last screen
+    const skipBtn = document.getElementById('obSkip');
+    const nextBtn = document.getElementById('obNext');
+    const navRow  = document.getElementById('obNav');
+    if (n === totalScreens) {
+      skipBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+      navRow.style.display  = 'none';
+    } else {
+      skipBtn.style.display = '';
+      nextBtn.style.display = '';
+      navRow.style.display  = '';
+    }
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.onboard-dot').forEach((d, i) => {
+      d.classList.toggle('active', i + 1 === currentScreen);
+    });
+  }
+
+  function completeOnboarding() {
+    localStorage.setItem('gotracka.onboarded', '1');
+    window.location.replace('home.html');
+  }
+</script>
+</body>
+</html>

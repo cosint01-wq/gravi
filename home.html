@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GoTracka — Home</title>
+  <meta name="description" content="Track your deliveries effortlessly with GoTracka. Real-time GPS tracking for local dispatch across Nigeria."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ── Home page additions ── */
+    .home-hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .greeting-time {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-2);
+      letter-spacing: 0.02em;
+    }
+    .greeting-main {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 8px 0 4px;
+    }
+    .greeting-main .wave { display: inline-block; animation: wave 2.5s ease-in-out infinite; }
+    @keyframes wave { 0%,100%{transform:rotate(0)}30%{transform:rotate(18deg)}60%{transform:rotate(-8deg)} }
+    .greeting-sub { font-size: 1rem; color: var(--text-2); }
+
+    .home-actions { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+    .home-actions .btn { min-width: 160px; }
+
+    .divider { height: 1px; background: var(--glass-border); margin: 40px 0 28px; }
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+
+    /* Recent delivery cards */
+    .rec-card {
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      border-radius: var(--r);
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      transition: background var(--t-fast), transform var(--t-fast), border-color var(--t-fast);
+    }
+    .rec-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateX(3px);
+    }
+    .rec-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .rec-dot.in_transit  { background: var(--blue); box-shadow: 0 0 0 3px var(--blue-dim); animation: pulse-dot 1.8s infinite; }
+    .rec-dot.delivered,
+    .rec-dot.tracking_ended { background: var(--success); }
+    .rec-dot.pending     { background: var(--warning); }
+    .rec-info { flex: 1; min-width: 0; }
+    .rec-code { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em; }
+    .rec-sub  { font-size: 0.75rem; color: var(--text-3); margin-top: 2px; }
+    .rec-chevron { color: var(--text-3); font-size: 0.85rem; transition: transform var(--t-fast), color var(--t-fast); }
+    .rec-card:hover .rec-chevron { transform: translateX(3px); color: var(--text-2); }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: 48px 0; }
+    .empty-icon { font-size: 3.2rem; margin-bottom: 14px; animation: float 3.5s ease-in-out infinite; }
+    .empty-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+    .empty-desc { font-size: 0.9rem; color: var(--text-2); max-width: 38ch; margin: 0 auto; }
+
+    /* Floating track-now button (mobile) */
+    .fab {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 40;
+      box-shadow: 0 8px 32px rgba(59,130,246,0.45), 0 2px 8px rgba(0,0,0,0.4);
+      border-radius: var(--r-full);
+      padding: 16px 24px;
+      font-size: 1rem;
+      animation: scale-in 0.4s var(--spring) both;
+    }
+    @media(max-width: 560px) { .fab { display: inline-flex; } }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="home.html" class="nav-brand">
+      <!-- GoTracka Logo Mark -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="9" fill="#3B82F6"/>
+        <path d="M16 24C16 24 8.5 18.5 8.5 13C8.5 9.13 11.91 6 16 6C20.09 6 23.5 9.13 23.5 13C23.5 18.5 16 24 16 24Z" fill="white" opacity="0.95"/>
+        <circle cx="16" cy="13" r="4.5" fill="#3B82F6"/>
+        <path d="M14 13 L16 11 L18 13" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="16" y1="11" x2="16" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="24" cy="8" r="4" fill="#A3FF57"/>
+        <text x="24" y="11" text-anchor="middle" font-size="5" fill="#060D1A" font-weight="800" font-family="sans-serif">Go</text>
+      </svg>
+      <span class="nav-brand-name">Go<span class="accent">Tracka</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="track.html" class="nav-link">Track</a>
+      <a href="create.html" class="btn btn-primary btn-sm">Create Delivery</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero Greeting ── -->
+<div class="wrap">
+  <div class="home-hero">
+    <p class="greeting-time" id="greetingTime">Good evening</p>
+    <h1 class="greeting-main"><span class="wave">👋</span> Welcome back.</h1>
+    <p class="greeting-sub">Track your deliveries effortlessly.</p>
+    <div class="home-actions">
+      <a href="track.html" class="btn btn-primary btn-lg">📍 Track Delivery</a>
+      <button class="btn btn-glass btn-lg" id="openTrackList">📋 Track List</button>
+    </div>
+  </div>
+
+  <!-- ── Recent Deliveries ── -->
+  <div class="divider"></div>
+  <p class="section-label">Recent Deliveries</p>
+  <div id="recentList"></div>
+</div>
+
+<!-- FAB -->
+<a href="track.html" class="btn btn-primary fab">📍 Track</a>
+
+<!-- ── Sidebar Track List ── -->
+<div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <p class="sidebar-title">Track List</p>
+    <button id="sidebarClose" class="sidebar-close" aria-label="Close">✕</button>
+  </div>
+  <div id="savedList"></div>
+  <p id="savedEmpty" class="sidebar-empty">No deliveries saved yet.<br>Track a code and it'll appear here.</p>
+</aside>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-note">GoTracka v2.0 — Built for local dispatch across Nigeria.</span>
+    <a href="privacy.html" class="footer-note" style="text-decoration:underline">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+  // ── Greeting ──────────────────────────────────────────────
+  const h = new Date().getHours();
+  document.getElementById('greetingTime').textContent =
+    h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+
+  // ── Recent Deliveries from localStorage ───────────────────
+  const STORAGE_KEY = 'gotracka.savedCodes';
+  function getSaved() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+  }
+
+  const STATUS_LABELS = {
+    pending:        'Waiting for rider',
+    in_transit:     'In transit',
+    delivered:      'Delivered — sharing',
+    tracking_ended: 'Delivered — history only',
+    error:          'Not found',
+  };
+
+  function renderRecent() {
+    const codes = getSaved();
+    const list  = document.getElementById('recentList');
+    if (!codes.length) {
+      list.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🚚</div>
+          <h3 class="empty-title">Nothing to track yet.</h3>
+          <p class="empty-desc">Enter your tracking code to follow your delivery live.</p>
+        </div>`;
+      return;
+    }
+    list.innerHTML = codes.map(code => `
+      <div class="rec-card card-lift anim-fade-up" onclick="location.href='track.html?code=${encodeURIComponent(code)}'">
+        <span class="rec-dot" id="rdot-${code}"></span>
+        <div class="rec-info">
+          <div class="rec-code">${code}</div>
+          <div class="rec-sub" id="rsub-${code}">Loading…</div>
+        </div>
+        <span class="rec-chevron">›</span>
+      </div>`).join('');
+
+    // Animate stagger
+    document.querySelectorAll('.rec-card').forEach((c, i) => {
+      c.style.animationDelay = `${i * 60}ms`;
+    });
+  }
+  renderRecent();
+
+  // ── Sidebar ───────────────────────────────────────────────
+  const sidebar  = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  function openSB()  { sidebar.classList.add('open'); backdrop.classList.add('open'); }
+  function closeSB() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+  document.getElementById('openTrackList').addEventListener('click', openSB);
+  document.getElementById('sidebarClose').addEventListener('click', closeSB);
+  backdrop.addEventListener('click', closeSB);
+
+  function renderSidebar() {
+    const codes = getSaved();
+    const list  = document.getElementById('savedList');
+    const empty = document.getElementById('savedEmpty');
+    empty.classList.toggle('hidden', codes.length > 0);
+    list.innerHTML = codes.map(code => `
+      <div class="saved-item" onclick="location.href='track.html?code=${encodeURIComponent(code)}'">
+        <span class="saved-dot" id="sdot-${code}"></span>
+        <div class="saved-info">
+          <div class="saved-code">${code}</div>
+          <div class="saved-sub" id="ssub-${code}">Loading…</div>
+        </div>
+        <button class="saved-remove" onclick="event.stopPropagation();removeCode('${code}')" aria-label="Remove">✕</button>
+      </div>`).join('');
+  }
+  renderSidebar();
+
+  function removeCode(code) {
+    const codes = getSaved().filter(c => c !== code);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(codes));
+    renderRecent();
+    renderSidebar();
+  }
+</script>
+</body>
+</html>

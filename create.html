@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create a Delivery — GoTracka</title>
+  <meta name="description" content="Create a tracked delivery on GoTracka. Get a 6-character code in minutes after SMS verification."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .create-page { min-height: calc(100vh - 64px); padding: 40px 20px 80px; }
+    .create-wrap { max-width: 560px; margin: 0 auto; }
+    .create-header { text-align: center; margin-bottom: 32px; }
+    .create-header h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 6px; }
+    .create-header p  { color: var(--text-2); font-size: 0.92rem; margin-top: 10px; }
+
+    /* Result code glow */
+    .result-code {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 3rem;
+      color: var(--lime);
+      letter-spacing: 0.14em;
+      text-align: center;
+      margin-top: 14px;
+      text-shadow: 0 0 40px rgba(163,255,87,0.35);
+      animation: scale-in 0.5s var(--spring) both;
+    }
+    .result-hint {
+      color: var(--text-2);
+      font-size: 0.9rem;
+      margin-top: 14px;
+      line-height: 1.65;
+      text-align: center;
+    }
+    .result-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+
+    /* success tick */
+    .success-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--success-dim);
+      border: 2px solid rgba(34,197,94,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+      animation: scale-in 0.5s var(--spring) both;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="home.html" class="nav-brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="9" fill="#3B82F6"/>
+        <path d="M16 24C16 24 8.5 18.5 8.5 13C8.5 9.13 11.91 6 16 6C20.09 6 23.5 9.13 23.5 13C23.5 18.5 16 24 16 24Z" fill="white" opacity="0.95"/>
+        <circle cx="16" cy="13" r="4.5" fill="#3B82F6"/>
+        <path d="M14 13L16 11L18 13" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="16" y1="11" x2="16" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="24" cy="8" r="4" fill="#A3FF57"/>
+        <text x="24" y="11" text-anchor="middle" font-size="5" fill="#060D1A" font-weight="800" font-family="sans-serif">Go</text>
+      </svg>
+      <span class="nav-brand-name">Go<span class="accent">Tracka</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="track.html" class="nav-link">Track a Delivery</a>
+    </div>
+  </div>
+</nav>
+
+<div class="create-page">
+  <div class="create-wrap">
+
+    <div class="create-header">
+      <p class="eyebrow">Seller</p>
+      <h1>Create a delivery</h1>
+      <p>Fill in the details, verify your number, and get a code to hand your rider.</p>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="step-track">
+      <div class="step-dot active" data-step="0"></div>
+      <div class="step-dot" data-step="1"></div>
+      <div class="step-dot" data-step="2"></div>
+      <div class="step-dot" data-step="3"></div>
+    </div>
+
+    <!-- ── Step 1: Delivery Details ── -->
+    <div id="stepInfo" class="step-panel glass active">
+      <p class="eyebrow" style="text-align:center">Step 1 of 3</p>
+      <h2 style="text-align:center;font-size:1.25rem;margin:8px 0 24px">Delivery details</h2>
+
+      <div class="field-group">
+        <label class="field-label" for="packageInput">Package description (optional)</label>
+        <input id="packageInput" class="field-input" placeholder="e.g. Blue bag, 2 phones"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="buyerInput">Recipient name (optional)</label>
+        <input id="buyerInput" class="field-input" placeholder="e.g. Chidinma"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="streetInput">Street address</label>
+        <input id="streetInput" class="field-input" placeholder="e.g. 14 Adeola Odeku Street"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="cityInput">City / Area</label>
+        <input id="cityInput" class="field-input" placeholder="e.g. Victoria Island"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="stateInput">State</label>
+        <input id="stateInput" class="field-input" placeholder="e.g. Lagos"/>
+        <div class="state-chips">
+          <button type="button" class="state-chip">Lagos</button>
+          <button type="button" class="state-chip">Abuja (FCT)</button>
+          <button type="button" class="state-chip">Ogun</button>
+          <button type="button" class="state-chip">Oyo</button>
+          <button type="button" class="state-chip">Kano</button>
+          <button type="button" class="state-chip">Rivers</button>
+          <button type="button" class="state-chip">Kaduna</button>
+          <button type="button" class="state-chip">Enugu</button>
+        </div>
+        <p class="hint">Providing an address enables automatic geofenced arrival detection.</p>
+      </div>
+      <button id="toPhoneBtn" class="btn btn-primary btn-block" style="margin-top:8px">Continue to Verification →</button>
+    </div>
+
+    <!-- ── Step 2: Phone ── -->
+    <div id="stepPhone" class="step-panel glass">
+      <p class="eyebrow" style="text-align:center">Step 2 of 3</p>
+      <h2 style="text-align:center;font-size:1.25rem;margin:8px 0 6px">Verify your number</h2>
+      <p style="text-align:center;color:var(--text-2);font-size:0.9rem;margin-bottom:24px">We'll send a one-time code to confirm it's you.</p>
+
+      <div class="field-group">
+        <label class="field-label" for="phoneInput">Phone number</label>
+        <input id="phoneInput" class="field-input" type="tel" placeholder="0803 123 4567" autocomplete="tel"/>
+      </div>
+      <button id="sendCodeBtn" class="btn btn-primary btn-block">Send Verification Code</button>
+      <p id="phoneError" class="error-msg"></p>
+      <div id="recaptcha-container"></div>
+      <button id="backToInfoBtn" class="back-btn">← Edit delivery details</button>
+    </div>
+
+    <!-- ── Step 3: OTP ── -->
+    <div id="stepOtp" class="step-panel glass">
+      <p class="eyebrow" style="text-align:center">Step 3 of 3</p>
+      <h2 style="text-align:center;font-size:1.25rem;margin:8px 0 6px">Enter the code</h2>
+      <p style="text-align:center;color:var(--text-2);font-size:0.9rem;margin-bottom:24px">Sent to <strong id="phoneDisplay"></strong></p>
+
+      <div class="field-group">
+        <label class="field-label" for="otpInput">6-digit code</label>
+        <input id="otpInput" class="field-input otp" type="tel" maxlength="6" placeholder="000000"/>
+      </div>
+      <button id="verifyBtn" class="btn btn-primary btn-block">Verify &amp; Create Delivery</button>
+      <p id="otpError" class="error-msg"></p>
+      <button id="backToPhoneBtn" class="back-btn">← Use a different number</button>
+    </div>
+
+    <!-- ── Step 4: Result ── -->
+    <div id="stepResult" class="step-panel glass">
+      <div class="success-icon">✓</div>
+      <p class="eyebrow" style="text-align:center">Delivery created</p>
+      <div class="result-code" id="resultCode">------</div>
+      <p class="result-hint">Share this code with your dispatch rider. They'll enter it in the GoTracka Rider app to start sharing their live location.</p>
+      <div class="result-actions">
+        <button id="copyCodeBtn" class="btn btn-lime">Copy Code</button>
+        <a id="trackThisBtn" href="#" class="btn btn-primary">Track This Delivery →</a>
+        <button id="createAnotherBtn" class="btn btn-glass">Create Another Delivery</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-note">GoTracka v2.0 — Built for local dispatch across Nigeria.</span>
+  </div>
+</footer>
+
+<script type="module" src="create.js"></script>
+</body>
+</html>
